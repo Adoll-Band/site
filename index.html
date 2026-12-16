@@ -341,7 +341,7 @@ h2{font-family:var(--head);font-weight:500;text-transform:uppercase;letter-spaci
 /* Концерты: таймлайн */
 .tl{margin-bottom:clamp(30px,calc(5*var(--vh)),52px)}
 .tl__title{font-family:var(--head);font-size:12px;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-.tl__nav{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.tl__nav{margin-top:16px}
 .tl__nav[hidden]{display:none}
 .tl__track{list-style:none;margin:0;padding:20px 0 4px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,300px);
   overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;outline:none;position:relative;
@@ -417,8 +417,7 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
   .tl__item{scroll-snap-align:center;padding-right:16px;min-width:0;transition:opacity .3s}
   .tl__item.is-side{opacity:.45}
   .tl__tag{white-space:normal;max-width:100%}
-  .tl__name{font-size:16px} .tl__meta{font-size:13px} .tl__date{font-size:30px} .tl__date small{display:block;margin:6px 0 0;vertical-align:0}
-  .tl__nav{justify-content:center} }
+  .tl__name{font-size:16px} .tl__meta{font-size:13px} .tl__date{font-size:30px} .tl__date small{display:block;margin:6px 0 0;vertical-align:0} }
 
 /* ===== Вариант А: фото фоном ===== */
 .hero--a{min-height:calc(100*var(--vh));overflow:hidden}
@@ -430,7 +429,7 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
 .hero--a .hero__inner{position:relative;z-index:1;grid-template-columns:1fr;min-height:calc(100*var(--vh));align-items:center}
 .hero--a .hero__logo{width:min(380px,32vw)}
 @media (max-width:900px){
-  .hero--a .hero__bg{width:100%;bottom:auto;height:calc(100*var(--vh))}
+  .hero--a .hero__bg{width:100%;bottom:auto;top:76px;height:calc(100*var(--vh) - 76px)}
   .hero--a .hero__bg img{object-position:50% 30%}
   .hero--a .hero__bg::before{background:linear-gradient(0deg,var(--black) 14%,rgba(24,20,27,.75) 38%,transparent 62%)}
   .hero--a .hero__inner{min-height:calc(100*var(--vh));padding-bottom:40px}
@@ -565,7 +564,7 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
           <span class="tl__tag tl__tag--done">Прошёл</span>
         </li>
       </ol>
-      <div class="tl__nav" hidden><button class="reel__btn" type="button" data-tl="-1" aria-label="Раньше">&larr;</button><button class="reel__btn" type="button" data-tl="1" aria-label="Позже">&rarr;</button></div>
+      <div class="tl__nav reel__nav" hidden><button class="reel__btn" type="button" data-tl="-1" aria-label="Раньше">&larr;</button><span class="reel__count tl__count"></span><button class="reel__btn" type="button" data-tl="1" aria-label="Позже">&rarr;</button></div>
     </div>
     <div class="live__note">
       <p>Новые даты будут здесь, а всё самое свежее — в телеге.</p>
@@ -653,6 +652,11 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
     if(!over) return;
     var b=nav.querySelectorAll('button');
     b[0].disabled=tr.scrollLeft<4; b[1].disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;
+    /* счётчик как у карусели: видимые концерты / всего */
+    var c=tr.getBoundingClientRect(), vis=[];
+    items.forEach(function(li,i){ var r=li.getBoundingClientRect(); if(r.left>=c.left-2 && r.right<=c.right+2) vis.push(i+1); });
+    if(!vis.length){ var mid=c.left+c.width/2; items.forEach(function(li,i){ var r=li.getBoundingClientRect(); if(r.left<=mid&&r.right>=mid) vis=[i+1]; }); }
+    t.querySelector('.tl__count').textContent=(vis.length>1?vis[0]+'–'+vis[vis.length-1]:(vis[0]||1))+' / '+items.length;
   }
   /* открываем ленту на ближайшем концерте; прошедшие — левее, стрелкой или свайпом */
   var target=next||items[items.length-1];
