@@ -206,6 +206,7 @@ a{color:inherit;text-decoration:none}
 .hdr nav a{font-family:var(--head);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
   color:var(--muted);padding:6px 0;border-bottom:1px solid transparent;transition:.25s}
 .hdr nav a:hover{color:var(--paper);border-bottom-color:var(--rose)}
+.hdr__more{display:none}
 
 /* ---- Герой ---- */
 .hero{position:relative;display:block;max-width:none;width:100%;padding:0}
@@ -399,7 +400,16 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
   .shot{min-height:0;aspect-ratio:3/4}
   .shot--group{aspect-ratio:4/3}
   .foot{grid-template-columns:1fr}
-    .hdr nav{display:none}
+  /* меню-троеточие */
+  .hdr__more{display:flex;margin-left:auto;width:46px;height:46px;align-items:center;justify-content:center;gap:5px;
+    background:transparent;border:1px solid var(--hair);color:var(--paper);cursor:pointer;padding:0;transition:border-color .25s}
+  .hdr__more i{width:5px;height:5px;border-radius:50%;background:currentColor}
+  .hdr.is-open .hdr__more{border-color:var(--rose);color:var(--rose-pale)}
+  .hdr nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+    background:var(--panel);border-bottom:1px solid var(--hair);padding:4px var(--pad) 12px}
+  .hdr.is-open nav{display:flex}
+  .hdr nav a{font-size:15px;padding:16px 0;border-bottom:1px solid var(--hair)}
+  .hdr nav a:last-child{border-bottom:0}
   .reel__track{grid-auto-columns:82%}
   .grid-music{grid-template-columns:1fr}
   .player{padding:22px 20px;gap:18px}
@@ -445,7 +455,8 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
 
 <header class="hdr">
   <a class="hdr__mark" href="#top"><span class="logo-round logo-round--hdr" role="img" aria-label="A'Doll"></span></a>
-  <nav>
+  <button class="hdr__more" type="button" aria-label="Меню" aria-expanded="false" aria-controls="hdr-nav"><i></i><i></i><i></i></button>
+  <nav id="hdr-nav">
     <a href="#band">Группа</a>
     <a href="#music">Музыка</a>
     <a href="#live">Live</a>
@@ -676,6 +687,16 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
   }
   var raf; tr.addEventListener('scroll',function(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(function(){upd();mark();}); });
   addEventListener('resize',function(){upd();mark();}); upd(); mark();
+})();
+</script>
+<script>
+(function(){
+  var h=document.querySelector('.hdr'), b=h&&h.querySelector('.hdr__more'); if(!b) return;
+  function set(o){ h.classList.toggle('is-open',o); b.setAttribute('aria-expanded',o?'true':'false'); }
+  b.addEventListener('click',function(e){ e.stopPropagation(); set(!h.classList.contains('is-open')); });
+  [].forEach.call(h.querySelectorAll('nav a'),function(a){ a.addEventListener('click',function(){ set(false); }); });
+  document.addEventListener('click',function(e){ if(!h.contains(e.target)) set(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
 })();
 </script>
 </body>
