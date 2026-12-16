@@ -340,9 +340,8 @@ h2{font-family:var(--head);font-weight:500;text-transform:uppercase;letter-spaci
 
 /* Концерты: таймлайн */
 .tl{margin-bottom:clamp(30px,calc(5*var(--vh)),52px)}
-.tl__head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px}
-.tl__title{font-family:var(--head);font-size:12px;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin:0}
-.tl__nav{display:flex;gap:10px}
+.tl__title{font-family:var(--head);font-size:12px;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.tl__nav{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
 .tl__nav[hidden]{display:none}
 .tl__track{list-style:none;margin:0;padding:20px 0 4px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,300px);
   overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;outline:none;position:relative;
@@ -414,7 +413,12 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
 @media (max-width:900px),(hover:none){
   body::after{display:none}
 }
-@media (max-width:900px){ .band__shots{position:static} .tl__track{grid-auto-columns:100%;scroll-snap-type:x mandatory} .tl__item{padding-right:0} }
+@media (max-width:900px){ .band__shots{position:static} .tl__track{--w:calc(100vw - 2*var(--pad));grid-auto-columns:calc(var(--w)*.54);padding-inline:calc(var(--w)*.23);scroll-padding-inline:calc(var(--w)*.23);scroll-snap-type:x mandatory}
+  .tl__item{scroll-snap-align:center;padding-right:16px;min-width:0;transition:opacity .3s}
+  .tl__item.is-side{opacity:.45}
+  .tl__tag{white-space:normal;max-width:100%}
+  .tl__name{font-size:16px} .tl__meta{font-size:13px} .tl__date{font-size:30px} .tl__date small{display:block;margin:6px 0 0;vertical-align:0}
+  .tl__nav{justify-content:center} }
 
 /* ===== Вариант А: фото фоном ===== */
 .hero--a{min-height:calc(100*var(--vh));overflow:hidden}
@@ -444,8 +448,8 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
 <header class="hdr">
   <a class="hdr__mark" href="#top"><span class="logo-round logo-round--hdr" role="img" aria-label="A'Doll"></span></a>
   <nav>
-    <a href="#music">Музыка</a>
     <a href="#band">Группа</a>
+    <a href="#music">Музыка</a>
     <a href="#live">Live</a>
     <a href="#contacts">Контакты</a>
   </nav>
@@ -470,36 +474,8 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
 
   <div class="ticker"><div class="ticker__row"><span>A'DOLL <b>&#9702;</b> РОК / ПОП-РОК <b>&#9702;</b> МОСКВА <b>&#9702;</b></span><span>A'DOLL <b>&#9702;</b> РОК / ПОП-РОК <b>&#9702;</b> МОСКВА <b>&#9702;</b></span><span>A'DOLL <b>&#9702;</b> РОК / ПОП-РОК <b>&#9702;</b> МОСКВА <b>&#9702;</b></span><span>A'DOLL <b>&#9702;</b> РОК / ПОП-РОК <b>&#9702;</b> МОСКВА <b>&#9702;</b></span><span>A'DOLL <b>&#9702;</b> РОК / ПОП-РОК <b>&#9702;</b> МОСКВА <b>&#9702;</b></span><span>A'DOLL <b>&#9702;</b> РОК / ПОП-РОК <b>&#9702;</b> МОСКВА <b>&#9702;</b></span><span>A'DOLL <b>&#9702;</b> РОК / ПОП-РОК <b>&#9702;</b> МОСКВА <b>&#9702;</b></span><span>A'DOLL <b>&#9702;</b> РОК / ПОП-РОК <b>&#9702;</b> МОСКВА <b>&#9702;</b></span></div></div>
 
-  <section id="music">
-    <div class="sec-head"><span class="num">01</span><h2>Музыка</h2></div>
-    <p class="lead">Первый официальный сингл «Облака» скоро залетит на стриминги. Остальные треки с живых выступлений уже на очереди, а демо можно послушать прямо сейчас.</p>
-    <div class="grid-music">
-      <div class="player" id="demo-player">
-        <button class="player__btn" type="button" aria-label="Слушать демо «Облака»">
-          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
-        </button>
-        <div class="player__body">
-          <span class="player__kicker">Демо · первый сингл</span>
-          <span class="player__title">Облака</span>
-          <div class="player__bar" role="slider" aria-label="Перемотка" tabindex="0"><span class="player__fill"></span></div>
-          <div class="player__time"><span class="player__cur">0:00</span><span class="player__dur">—:—</span></div>
-          <span class="player__missing">Демо появится здесь совсем скоро</span>
-        </div>
-        <audio preload="metadata"></audio>
-      </div>
-      <button type="button" class="card card--live card--soon" aria-label="Яндекс.Музыка — скоро">
-        <span class="card__name">Яндекс.Музыка</span>
-        <span style="color:var(--muted);font-size:13px">Первый сингл — и следующие релизы</span>
-        <span class="card__state"><i class="dot"></i>Скоро</span>
-      </button>
-    </div>
-  </section>
-
-  <hr class="seam">
-
   <section id="band">
-    <div class="sec-head"><span class="num">02</span><h2>Группа</h2></div>
+    <div class="sec-head"><span class="num">01</span><h2>Группа</h2></div>
     <div class="band">
       <div>
         <div class="about">
@@ -527,6 +503,34 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
     </div>
   </section>
 
+  <hr class="seam">
+
+  <section id="music">
+    <div class="sec-head"><span class="num">02</span><h2>Музыка</h2></div>
+    <p class="lead">Первый официальный сингл «Облака» скоро залетит на стриминги. Остальные треки с живых выступлений уже на очереди, а демо можно послушать прямо сейчас.</p>
+    <div class="grid-music">
+      <div class="player" id="demo-player">
+        <button class="player__btn" type="button" aria-label="Слушать демо «Облака»">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <div class="player__body">
+          <span class="player__kicker">Демо · первый сингл</span>
+          <span class="player__title">Облака</span>
+          <div class="player__bar" role="slider" aria-label="Перемотка" tabindex="0"><span class="player__fill"></span></div>
+          <div class="player__time"><span class="player__cur">0:00</span><span class="player__dur">—:—</span></div>
+          <span class="player__missing">Демо появится здесь совсем скоро</span>
+        </div>
+        <audio preload="metadata"></audio>
+      </div>
+      <button type="button" class="card card--live card--soon" aria-label="Яндекс.Музыка — скоро">
+        <span class="card__name">Яндекс.Музыка</span>
+        <span style="color:var(--muted);font-size:13px">Первый сингл — и следующие релизы</span>
+        <span class="card__state"><i class="dot"></i>Скоро</span>
+      </button>
+    </div>
+  </section>
+
   <hr class="seam seam--rose">
 
   <section id="live">
@@ -542,10 +546,7 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
       <div class="reel__nav"><button class="reel__btn" type="button" data-dir="-1" aria-label="Назад">&larr;</button><span class="reel__count">1 / 5</span><button class="reel__btn" type="button" data-dir="1" aria-label="Вперёд">&rarr;</button></div>
     </div>
     <div class="tl">
-      <div class="tl__head">
-        <h3 class="tl__title">Концерты</h3>
-        <div class="tl__nav" hidden><button class="reel__btn" type="button" data-tl="-1" aria-label="Раньше">&larr;</button><button class="reel__btn" type="button" data-tl="1" aria-label="Позже">&rarr;</button></div>
-      </div>
+      <h3 class="tl__title">Концерты</h3>
       <ol class="tl__track" tabindex="0" aria-label="Концерты A'Doll по датам">
         <li class="tl__item is-past" data-date="2026-11-11">
           <span class="tl__dot"></span>
@@ -564,6 +565,7 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
           <span class="tl__tag tl__tag--done">Прошёл</span>
         </li>
       </ol>
+      <div class="tl__nav" hidden><button class="reel__btn" type="button" data-tl="-1" aria-label="Раньше">&larr;</button><button class="reel__btn" type="button" data-tl="1" aria-label="Позже">&rarr;</button></div>
     </div>
     <div class="live__note">
       <p>Новые даты будут здесь, а всё самое свежее — в телеге.</p>
@@ -654,13 +656,23 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
   }
   /* открываем ленту на ближайшем концерте; прошедшие — левее, стрелкой или свайпом */
   var target=next||items[items.length-1];
-  if(target.offsetLeft+target.offsetWidth>tr.clientWidth) tr.scrollLeft=target.offsetLeft;
+  if(tr.scrollWidth>tr.clientWidth+4){
+    var centered=getComputedStyle(target).scrollSnapAlign.indexOf('center')>-1;
+    tr.scrollLeft=centered ? target.offsetLeft+target.offsetWidth/2-tr.clientWidth/2 : (target.offsetLeft+target.offsetWidth>tr.clientWidth ? target.offsetLeft : 0);
+  }
   [].forEach.call(nav.querySelectorAll('button'),function(btn){
     btn.addEventListener('click',function(){ tr.scrollBy({left:+btn.getAttribute('data-tl')*step(),behavior:'smooth'}); });
   });
   tr.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();tr.scrollBy({left:step(),behavior:'smooth'})} if(e.key==='ArrowLeft'){e.preventDefault();tr.scrollBy({left:-step(),behavior:'smooth'})} });
-  var raf; tr.addEventListener('scroll',function(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(upd); });
-  addEventListener('resize',upd); upd();
+  /* на телефоне соседние концерты бледнее центрального */
+  function mark(){
+    var c=tr.getBoundingClientRect(), mid=c.left+c.width/2, best=null, bd=1e9;
+    items.forEach(function(li){ var r=li.getBoundingClientRect(), d=Math.abs(r.left+r.width/2-mid); if(d<bd){bd=d;best=li;} });
+    var centered=getComputedStyle(items[0]).scrollSnapAlign.indexOf('center')>-1;
+    items.forEach(function(li){ li.classList.toggle('is-side', centered && li!==best); });
+  }
+  var raf; tr.addEventListener('scroll',function(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(function(){upd();mark();}); });
+  addEventListener('resize',function(){upd();mark();}); upd(); mark();
 })();
 </script>
 </body>
