@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A'Doll — рок-группа Александры Долидзе</title>
+<meta name="description" content="A'Doll — рок-группа Александры Долидзе из Москвы. Рок и поп-рок — дерзко, ярко и как в гостях у друзей.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preload" href="fonts/oswald-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:title" content="A'Doll — рок-группа Александры Долидзе">
+<meta property="og:description" content="Рок и поп-рок из Москвы. Концерты, музыка и новости группы.">
+<meta property="og:image" content="https://adoll-band.github.io/site/img/hero.jpg">
+<meta property="og:url" content="https://adoll-band.github.io/site/">
+<meta name="theme-color" content="#18141B">
+<style>
+/* Шрифты Oswald и Inter — SIL Open Font License 1.1, лицензии в fonts/ */
+@font-face{font-family:'Oswald';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/oswald-cyr.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/oswald-lat.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 500;font-display:swap;src:url(fonts/inter-cyr.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 500;font-display:swap;src:url(fonts/inter-lat.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{
+  --black:#18141B;--panel:#201B24;--panel-2:#28222C;
+  --paper:#EDE7E4;--muted:rgba(237,231,228,.74);--faint:rgba(237,231,228,.52);
+  --rose:#C98E9B;--rose-pale:#E4C3CB;--rose-deep:#8E6470;
+  --hair:rgba(237,231,228,.2);
+  --head:'Oswald','Arial Narrow','Haettenschweiler',Impact,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --pad:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--black);color:var(--paper);
+  font-family:var(--body);font-weight:300;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+/* Зерно поверх всего — снимается одной строкой */
+body::after{
+  content:'';position:fixed;inset:0;z-index:99;pointer-events:none;
+  opacity:.055;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+
+/* ---- Логотип ---- */
+.lg-ink{fill:var(--paper)}
+.lg-rose{fill:var(--rose)}
+.lg-hair{stroke:var(--paper);opacity:.28}
+.lg-seam{stroke:var(--paper);opacity:.85}
+.lg-rose-s{stroke:var(--rose)}
+.lg-cap{fill:var(--paper);opacity:.6;font-family:var(--head);font-size:21px;letter-spacing:7px;font-weight:400}
+.wm{width:100%;height:auto;display:block}
+
+/* ---- Кадр с дуотоном: чёрный -> пыльная роза ---- */
+.frame{position:relative;overflow:hidden;background:var(--black);isolation:isolate}
+.frame img{filter:grayscale(1) contrast(1.06) brightness(1.04)}
+.frame::after{content:'';position:absolute;inset:0;background:var(--rose);mix-blend-mode:color;opacity:.42;pointer-events:none}
+.frame--vig::before{
+  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(120% 85% at 50% 42%,transparent 38%,rgba(0,0,0,.72) 100%);
+}
+
+/* ---- Шов ---- */
+.seam{height:1px;border:0;margin:0;
+  background:repeating-linear-gradient(90deg,var(--hair) 0 15px,transparent 15px 28px)}
+.seam--rose{background:repeating-linear-gradient(90deg,rgba(201,142,155,.5) 0 15px,transparent 15px 28px)}
+
+/* ---- Шапка ---- */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:24px;
+  padding:14px var(--pad);backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,rgba(24,20,27,.92),rgba(24,20,27,.5) 70%,transparent);
+  border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr__mark{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.hdr__mark .wm{width:104px}
+.logo-round{display:block;border-radius:50%;aspect-ratio:1;box-shadow:0 0 0 1px var(--hair);background:url(img/logo.png) center/cover no-repeat}
+.logo-round--hdr{width:52px}
+.hero__logo{width:min(340px,30vw);margin:6px 0 4px}
+.hdr nav{margin-left:auto;display:flex;gap:clamp(14px,2.4vw,30px)}
+.hdr nav a{font-family:var(--head);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);padding:6px 0;border-bottom:1px solid transparent;transition:.25s}
+.hdr nav a:hover{color:var(--paper);border-bottom-color:var(--rose)}
+
+/* ---- Герой ---- */
+.hero{position:relative;display:block;max-width:none;width:100%;padding:0}
+.hero__inner{max-width:1180px;margin:0 auto;min-height:100svh;display:grid;
+  grid-template-columns:1fr minmax(0,auto);gap:clamp(24px,5vw,72px);align-items:stretch;
+  padding:clamp(92px,12vh,124px) var(--pad) clamp(40px,7vh,72px)}
+.hero__type{align-self:center;display:flex;flex-direction:column;align-items:flex-start;
+  gap:clamp(14px,2.2vh,24px)}
+.eyebrow{font-family:var(--head);font-size:clamp(10px,1.1vw,12px);letter-spacing:.42em;
+  text-transform:uppercase;color:var(--rose-pale);margin:0}
+.hero__wm{width:min(470px,40vw)}
+.hero__tag{margin:0;max-width:30ch;font-size:clamp(13px,1.5vw,17px);color:var(--muted)}
+/* Кадр-постер: портрет почти без обрезки — симметрия снимка сохраняется */
+.hero__stage{height:100%;aspect-ratio:.72;border:1px solid var(--hair);position:relative}
+.hero__stage img{position:absolute;inset:0;object-position:50% 30%}
+.hero__stage::after{opacity:.4}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ---- Кнопки ---- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;
+  font-family:var(--head);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;
+  border:1px solid var(--hair);color:var(--paper);background:transparent;cursor:pointer;
+  transition:.28s ease}
+.btn:hover{border-color:var(--paper)}
+.btn--rose{border-color:var(--rose);color:var(--rose-pale)}
+.btn--rose:hover{background:var(--rose);border-color:var(--rose);color:#100B0D}
+.btn__badge{font-size:9.5px;letter-spacing:.14em;padding:3px 7px;border:1px solid currentColor;opacity:.75}
+.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.btn[aria-disabled="true"]:hover{border-color:var(--hair);background:transparent;color:var(--paper)}
+
+/* ---- Бегущая строка ---- */
+.ticker{border-block:1px solid var(--hair);overflow:hidden;background:var(--panel);padding:13px 0}
+.ticker__row{display:flex;gap:0;width:max-content;animation:slide 34s linear infinite}
+.ticker span{font-family:var(--head);font-size:clamp(11px,1.3vw,14px);letter-spacing:.3em;
+  text-transform:uppercase;color:var(--faint);padding:0 22px;white-space:nowrap}
+.ticker span b{color:var(--rose);font-weight:400}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker__row{animation:none}}
+
+/* ---- Секции ---- */
+section{padding:clamp(60px,10vh,120px) var(--pad);max-width:1180px;margin:0 auto}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(26px,4vh,44px)}
+h2{font-family:var(--head);font-weight:500;text-transform:uppercase;letter-spacing:.06em;
+  font-size:clamp(30px,5.2vw,58px);margin:0;line-height:.98}
+.sec-head .num{font-family:var(--head);font-size:12px;letter-spacing:.3em;color:var(--rose);
+  padding-top:6px}
+.lead{max-width:56ch;color:var(--muted);font-size:clamp(14px,1.6vw,17px);margin:0 0 34px}
+
+/* Музыка */
+.grid-music{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1px;
+  background:var(--hair);border:1px solid var(--hair)}
+.grid-music{grid-template-columns:2fr 1fr}
+.player{background:var(--panel);padding:26px 28px;display:flex;align-items:center;gap:26px;
+  background:linear-gradient(120deg,rgba(201,142,155,.13),var(--panel) 58%)}
+.player__btn{flex:0 0 auto;width:68px;height:68px;border-radius:50%;border:1px solid var(--rose);
+  background:transparent;color:var(--rose-pale);display:grid;place-items:center;cursor:pointer;transition:.25s}
+.player__btn:hover{background:var(--rose);color:#100B0D}
+.player__btn svg{width:26px;height:26px;fill:currentColor}
+.player__btn .i-pause,.player.is-playing .i-play{display:none}
+.player.is-playing .i-pause{display:block}
+.player__body{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.player__kicker{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--rose)}
+.player__title{font-family:var(--head);font-size:clamp(26px,3vw,34px);letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.player__bar{position:relative;height:3px;background:var(--hair);cursor:pointer;margin-top:10px}
+.player__bar::after{content:'';position:absolute;inset:-8px 0}
+.player__fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--rose)}
+.player__time{display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.12em;color:var(--faint)}
+.player__missing{display:none;font-size:12px;color:var(--faint)}
+.player__missing.is-ping,.card__state.is-ping{animation:ping .9s ease}
+@keyframes ping{0%,100%{opacity:1}30%{opacity:.25}60%{opacity:1}80%{opacity:.5}}
+.player.is-missing .player__bar,.player.is-missing .player__time{display:none}
+.player.is-missing .player__missing{display:block}
+.card{background:var(--panel);padding:26px 24px 22px;display:flex;flex-direction:column;gap:12px;
+  min-height:172px;transition:background .3s}
+.card:hover{background:var(--panel-2)}
+.card__name{font-family:var(--head);font-size:17px;letter-spacing:.08em;text-transform:uppercase}
+.card__state{margin-top:auto;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+.card--live{background:linear-gradient(180deg,rgba(201,142,155,.11),var(--panel) 62%)}
+.card--live .card__state{color:var(--rose-pale)}
+.card--soon{cursor:pointer;border:0;font:inherit;color:inherit;text-align:left;width:100%;align-items:flex-start}
+.card--soon:hover{background:linear-gradient(180deg,rgba(201,142,155,.2),var(--panel-2) 70%)}
+.dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--rose);
+  margin-right:8px;vertical-align:middle}
+
+/* Группа */
+.about p{margin:0 0 14px;color:var(--muted);font-size:15.5px;line-height:1.7;max-width:58ch}
+.about p:last-child{margin-bottom:0}
+.about .about__lead{font-family:var(--head);font-size:clamp(19px,2vw,23px);letter-spacing:.04em;line-height:1.35;color:var(--paper);margin-bottom:18px}
+.about a{color:var(--rose-pale);border-bottom:1px solid rgba(201,142,155,.45);text-decoration:none}
+.about a:hover{border-bottom-color:var(--rose)}
+.band{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,3.4vw,52px);align-items:stretch}
+.band__shots{display:block}
+.shot{position:relative;min-height:440px}
+.shot img{position:absolute;inset:0}
+.shot--face img{object-position:50% 12%;transform:scale(1.32);transform-origin:44% 10%}
+.shot--full img{object-position:50% 38%;transform:scale(1.16);transform-origin:58% 44%}
+.band__shots{align-self:start;position:sticky;top:96px}
+.shot--group{min-height:0;aspect-ratio:4/3}
+.shot--group img{object-position:50% 50%}
+.person{margin-top:36px}
+.person__name{font-family:var(--head);font-size:clamp(22px,2.6vw,30px);text-transform:uppercase;
+  letter-spacing:.05em;margin:0}
+.person__role{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);margin:11px 0 19px}
+.person p{color:var(--muted);margin:0;max-width:44ch}
+.roster{margin:34px 0 0;padding:0;list-style:none}
+.roster li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;
+  border-bottom:1px solid var(--hair);font-size:14px}
+.roster .inst{font-family:var(--head);letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--faint)}
+.roster .who{color:var(--paper)}
+.roster .who--tbd{color:var(--faint)}
+
+/* Live */
+.reel{margin-bottom:30px}
+.reel__track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/3);gap:12px;
+  overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.reel__track::-webkit-scrollbar{display:none}
+.reel__track:focus-visible{outline:1px solid var(--rose);outline-offset:4px}
+.reel__item{margin:0;aspect-ratio:3/4;scroll-snap-align:start}
+.reel__item img{display:block;width:100%;height:100%;object-fit:cover}
+.reel__nav{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:16px}
+.reel__btn{width:46px;height:46px;border:1px solid var(--hair);background:transparent;color:var(--paper);
+  font-size:18px;cursor:pointer;transition:.25s}
+.reel__btn:hover{border-color:var(--rose);color:var(--rose-pale)}
+.reel__btn:disabled{opacity:.3;cursor:default;border-color:var(--hair);color:var(--paper)}
+.reel__count{font-family:var(--head);font-size:12px;letter-spacing:.2em;color:var(--muted);min-width:7ch;text-align:center}
+.live__note{display:flex;flex-wrap:wrap;align-items:center;gap:22px;justify-content:space-between}
+.live__note p{margin:0;color:var(--muted)}
+@media (min-width:901px){.live__note p{white-space:nowrap}}
+.gig{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,48px);align-items:center;
+  padding:26px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin-bottom:26px}
+.gig__date{font-family:var(--head);text-transform:uppercase;line-height:1;text-align:center}
+.gig__day{display:block;font-size:clamp(44px,6vw,64px);color:var(--rose-pale)}
+.gig__mon{display:block;font-size:12px;letter-spacing:.3em;color:var(--rose);margin-top:8px}
+.gig__name{font-family:var(--head);font-size:clamp(20px,2.4vw,26px);letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+.gig__meta{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.gig__meta b{color:var(--paper);font-weight:500}
+.gig__age{display:inline-block;font-size:10px;letter-spacing:.14em;padding:2px 6px;border:1px solid var(--faint);color:var(--faint);margin-left:6px;vertical-align:2px}
+
+/* Подвал */
+footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48px,8vh,86px) var(--pad) 30px}
+.foot{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr;
+  gap:clamp(24px,4vw,60px);align-items:start}
+.foot .emblem{width:122px;height:122px}
+.foot__lbl{font-family:var(--head);font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 10px}
+.foot__mail{font-size:clamp(17px,2.2vw,25px);font-family:var(--head);letter-spacing:.04em;
+  border-bottom:1px solid var(--hair);padding-bottom:3px;transition:border-color .25s}
+.foot__mail:hover{border-bottom-color:var(--rose)}
+.foot__note{margin:14px 0 0;font-size:13px;color:var(--faint)}
+.social{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.social a{padding:10px 18px;border:1px solid var(--hair);font-family:var(--head);font-size:11.5px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted);transition:.25s}
+.social a:hover{color:var(--paper);border-color:var(--rose)}
+.copy{max-width:1180px;margin:44px auto 0;display:flex;justify-content:space-between;gap:16px;
+  flex-wrap:wrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+
+
+@media (max-width:900px){
+  .hero__inner{grid-template-columns:1fr;gap:26px;min-height:auto;
+    padding-top:clamp(84px,14vh,110px)}
+  .hero__type{align-items:center;text-align:center}
+  .hero__wm{width:min(400px,74vw)}
+  .hero__logo{width:min(280px,64vw)}
+  .hero__tag{max-width:34ch}
+  .cta{justify-content:center}
+  .hero__stage{height:auto;aspect-ratio:.8;width:100%}
+  .band{grid-template-columns:1fr}
+  .shot{min-height:0;aspect-ratio:3/4}
+  .shot--group{aspect-ratio:4/3}
+  .foot{grid-template-columns:1fr}
+    .hdr nav{display:none}
+  .reel__track{grid-auto-columns:82%}
+  .grid-music{grid-template-columns:1fr}
+  .player{padding:22px 20px;gap:18px}
+  .player__btn{width:56px;height:56px}
+  .gig{grid-template-columns:auto 1fr}
+  .gig .btn{grid-column:1/-1;justify-content:center}
+}
+
+
+/* ===== Вариант А: фото фоном ===== */
+.hero--a{min-height:100svh;overflow:hidden}
+.hero--a .hero__bg{position:absolute;top:0;right:0;bottom:0;width:46%;z-index:0}
+.hero--a .hero__bg img{object-position:50% 0%}
+.hero--a .hero__bg::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,var(--black) 0%,rgba(24,20,27,.55) 22%,transparent 50%),
+             linear-gradient(0deg,var(--black) 0%,transparent 22%)}
+.hero--a .hero__inner{position:relative;z-index:1;grid-template-columns:1fr;min-height:100svh;align-items:center}
+.hero--a .hero__logo{width:min(380px,32vw)}
+@media (max-width:900px){
+  .hero--a .hero__bg{width:100%;bottom:auto;height:100svh}
+  .hero--a .hero__bg img{object-position:50% 30%}
+  .hero--a .hero__bg::before{background:linear-gradient(0deg,var(--black) 14%,rgba(24,20,27,.75) 38%,transparent 62%)}
+  .hero--a .hero__inner{min-height:100svh;padding-bottom:40px}
+  .hero--a .hero__type{align-self:end;gap:14px}
+  .hero--a .hero__logo{width:min(150px,40vw)}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a class="hdr__mark" href="#top"><span class="logo-round logo-round--hdr" role="img" aria-label="A'Doll"></span></a>
+  <nav>
+    <a href="#music">Музыка</a>
+    <a href="#band">Группа</a>
+    <a href="#live">Live</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero hero--a">
+    <div class="hero__bg frame"><img src="img/hero.jpg" alt="Александра Долидзе с доберманами на сцене"></div>
+    <div class="hero__inner">
+      <div class="hero__type">
+        <p class="eyebrow">рок &middot; поп-рок &middot; Москва</p>
+        <span class="logo-round hero__logo" role="img" aria-label="A'Doll"></span>
+        <div class="cta">
+          <a class="btn btn--rose" href="#music">Слушать <span class="btn__badge">скоро</span></a>
+          <a class="btn" href="https://t.me/aaaadolll" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker"><div class="ticker__row"><span>A'DOLL <b>&#9702;</b> РОК / ПОП-РОК <b>&#9702;</b> МОСКВА <b>&#9702;</b></span><span>A'DOLL <b>&#9702;</b> РОК / ПОП-РОК <b>&#9702;</b> МОСКВА <b>&#9702;</b></span><span>A'DOLL <b>&#9702;</b> РОК / ПОП-РОК <b>&#9702;</b> МОСКВА <b>&#9702;</b></span><span>A'DOLL <b>&#9702;</b> РОК / ПОП-РОК <b>&#9702;</b> МОСКВА <b>&#9702;</b></span><span>A'DOLL <b>&#9702;</b> РОК / ПОП-РОК <b>&#9702;</b> МОСКВА <b>&#9702;</b></span><span>A'DOLL <b>&#9702;</b> РОК / ПОП-РОК <b>&#9702;</b> МОСКВА <b>&#9702;</b></span><span>A'DOLL <b>&#9702;</b> РОК / ПОП-РОК <b>&#9702;</b> МОСКВА <b>&#9702;</b></span><span>A'DOLL <b>&#9702;</b> РОК / ПОП-РОК <b>&#9702;</b> МОСКВА <b>&#9702;</b></span></div></div>
+
+  <section id="music">
+    <div class="sec-head"><span class="num">01</span><h2>Музыка</h2></div>
+    <p class="lead">Первый официальный сингл «Облака» скоро залетит на стриминги. Остальные треки с живых выступлений уже на очереди, а демо можно послушать прямо сейчас.</p>
+    <div class="grid-music">
+      <div class="player" id="demo-player">
+        <button class="player__btn" type="button" aria-label="Слушать демо «Облака»">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <div class="player__body">
+          <span class="player__kicker">Демо · первый сингл</span>
+          <span class="player__title">Облака</span>
+          <div class="player__bar" role="slider" aria-label="Перемотка" tabindex="0"><span class="player__fill"></span></div>
+          <div class="player__time"><span class="player__cur">0:00</span><span class="player__dur">—:—</span></div>
+          <span class="player__missing">Демо появится здесь совсем скоро</span>
+        </div>
+        <audio preload="metadata"></audio>
+      </div>
+      <button type="button" class="card card--live card--soon" aria-label="Яндекс.Музыка — скоро">
+        <span class="card__name">Яндекс.Музыка</span>
+        <span style="color:var(--muted);font-size:13px">Первый сингл — и следующие релизы</span>
+        <span class="card__state"><i class="dot"></i>Скоро</span>
+      </button>
+    </div>
+  </section>
+
+  <hr class="seam">
+
+  <section id="band">
+    <div class="sec-head"><span class="num">02</span><h2>Группа</h2></div>
+    <div class="band">
+      <div>
+        <div class="about">
+          <p class="about__lead">A'Doll — рок-группа Александры Долидзе. Москва, с 2025 года.</p>
+          <p>Играем рок и поп-рок — дерзко, ярко и с драйвом.</p>
+          <p>На наших концертах вы не зрители, а гости. Каждый вечер — как встреча старых друзей: громко, тепло и по-настоящему.</p>
+          <p>Скоро на стримингах — <a href="#music">«Облака»</a>, первый из готовящихся релизов. А всю программу целиком можно услышать вживую: приходите <a href="#live">на концерт</a> — проверьте сами.</p>
+        </div>
+        <div class="person">
+          <h3 class="person__name">Александра Долидзе</h3>
+          <p class="person__role">вокал</p>
+          <p>Лицо A'Doll.</p>
+        </div>
+        <ul class="roster">
+      <li><span class="inst">Вокал</span><span class="who">Александра Долидзе</span></li>
+      <li><span class="inst">Гитара</span><span class="who">Александр Маслихин</span></li>
+      <li><span class="inst">Бас</span><span class="who">Николай Панфёров</span></li>
+      <li><span class="inst">Барабаны</span><span class="who">Максим Никитин</span></li>
+      <li><span class="inst">Звук</span><span class="who">Андрей Шитов</span></li>
+        </ul>
+      </div>
+      <div class="band__shots">
+        <div class="shot shot--group frame"><img loading="lazy" src="img/band.jpg" alt="A'Doll: Александра Долидзе, Александр Маслихин, Николай Панфёров, Максим Никитин и звукорежиссёр Андрей Шитов"></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="seam seam--rose">
+
+  <section id="live">
+    <div class="sec-head"><span class="num">03</span><h2>Live</h2></div>
+    <div class="reel">
+      <div class="reel__track" tabindex="0" role="region" aria-label="Фото с концертов">
+        <figure class="reel__item frame"><img src="img/live-1.jpg" alt="Александра Долидзе раскинула руки на сцене" style="object-position:50% 30%" loading="lazy"></figure>
+        <figure class="reel__item frame"><img src="img/live-2-bass.jpg" alt="Бас-гитарист A'Doll на концерте" style="object-position:50% 62%" loading="lazy"></figure>
+        <figure class="reel__item frame"><img src="img/live-3-guitar.jpg" alt="Гитарист A'Doll с белой гитарой на концерте" style="object-position:50% 40%" loading="lazy"></figure>
+        <figure class="reel__item frame"><img src="img/live-4-drums.jpg" alt="Барабанщик A'Doll за установкой" style="object-position:50% 50%" loading="lazy"></figure>
+        <figure class="reel__item frame"><img src="img/live-5.jpg" alt="Александра Долидзе у микрофона в блестящем платье" style="object-position:50% 55%" loading="lazy"></figure>
+      </div>
+      <div class="reel__nav"><button class="reel__btn" type="button" data-dir="-1" aria-label="Назад">&larr;</button><span class="reel__count">1 / 5</span><button class="reel__btn" type="button" data-dir="1" aria-label="Вперёд">&rarr;</button></div>
+    </div>
+    <article class="gig">
+      <time class="gig__date" datetime="2026-12-26T19:00"><span class="gig__day">26</span><span class="gig__mon">дек · сб</span></time>
+      <div>
+        <h3 class="gig__name">Freedom Fest</h3>
+        <p class="gig__meta"><b>Москва</b> · клуб «Китайский лётчик Джао Да» · Лубянский пр-д, 25с1, м. Китай-город<br>
+        Двери в 19:00 · 450 ₽<span class="gig__age">16+</span></p>
+      </div>
+      <a class="btn btn--rose" href="https://adoll.timepad.ru/event/4340067/" target="_blank" rel="noopener">Билеты</a>
+    </article>
+    <div class="live__note">
+      <p>Новые даты будут здесь, а всё самое свежее — в телеге.</p>
+      <a class="btn" href="https://t.me/aaaadolll" target="_blank" rel="noopener">Следить за датами</a>
+    </div>
+  </section>
+
+
+</main>
+
+<footer id="contacts">
+  <div class="foot">
+    <div>
+      <p class="foot__lbl">Букинг и концерты</p>
+      <a class="foot__mail" href="mailto:booking@adoll.su">booking@adoll.su</a>
+      <p class="foot__note">Технический райдер — по запросу.</p>
+      <div class="social">
+        <a href="https://t.me/aaaadolll" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+  </div>
+  <div class="copy">
+    <span>&copy; 2026 A'Doll</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var p=document.getElementById('demo-player'); if(!p) return;
+  var a=p.querySelector('audio'), btn=p.querySelector('.player__btn'), bar=p.querySelector('.player__bar'),
+      fill=p.querySelector('.player__fill'), cur=p.querySelector('.player__cur'), dur=p.querySelector('.player__dur');
+  function t(x){ if(!isFinite(x)) return '—:—'; x=Math.floor(x); return Math.floor(x/60)+':'+('0'+x%60).slice(-2); }
+  var hint=p.querySelector('.player__missing');
+  function ping(el){ el.classList.remove('is-ping'); void el.offsetWidth; el.classList.add('is-ping'); }
+  function missing(){ p.classList.add('is-missing'); p.classList.remove('is-playing'); }
+  a.addEventListener('error', missing);
+  function setDur(){ dur.textContent=t(a.duration); }
+  a.addEventListener('loadedmetadata', setDur);
+  a.addEventListener('durationchange', setDur);
+  a.addEventListener('timeupdate', function(){ cur.textContent=t(a.currentTime); fill.style.width=(a.duration?a.currentTime/a.duration*100:0)+'%'; });
+  a.addEventListener('play', function(){ p.classList.add('is-playing'); });
+  a.addEventListener('pause', function(){ p.classList.remove('is-playing'); });
+  a.addEventListener('ended', function(){ p.classList.remove('is-playing'); a.currentTime=0; });
+  btn.addEventListener('click', function(){ if(p.classList.contains('is-missing')){ ping(hint); return; } a.paused ? a.play().catch(missing) : a.pause(); });
+  function seek(e){ if(!a.duration) return; var r=bar.getBoundingClientRect(); a.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*a.duration; }
+  bar.addEventListener('click', seek);
+  bar.addEventListener('keydown', function(e){ if(!a.duration) return; if(e.key==='ArrowRight') a.currentTime=Math.min(a.duration,a.currentTime+5); if(e.key==='ArrowLeft') a.currentTime=Math.max(0,a.currentTime-5); });
+  if(!a.getAttribute('src') || a.error) missing(); else if(a.readyState>=1) setDur();
+  var ym=document.querySelector('.card--soon');
+  if(ym) ym.addEventListener('click', function(){ ping(ym.querySelector('.card__state')); });
+})();
+</script>
+<script>
+(function(){
+  var r=document.querySelector('.reel'); if(!r) return;
+  var tr=r.querySelector('.reel__track'), it=tr.children, n=it.length,
+      prev=r.querySelector('[data-dir="-1"]'), next=r.querySelector('[data-dir="1"]'), cnt=r.querySelector('.reel__count');
+  function step(){ return it[0].getBoundingClientRect().width+(parseFloat(getComputedStyle(tr).columnGap)||0); }
+  function upd(){
+    var s=step(), i=Math.round(tr.scrollLeft/s), v=Math.max(1,Math.round((tr.clientWidth+1)/s)), last=Math.min(n,i+v);
+    cnt.textContent=(v>1?(i+1)+'–'+last:(i+1))+' / '+n;
+    prev.disabled=tr.scrollLeft<4; next.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;
+  }
+  function go(dir){ tr.scrollBy({left:dir*step(),behavior:'smooth'}); }
+  prev.addEventListener('click',function(){go(-1)}); next.addEventListener('click',function(){go(1)});
+  tr.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();go(1)} if(e.key==='ArrowLeft'){e.preventDefault();go(-1)} });
+  var raf; tr.addEventListener('scroll',function(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(upd); });
+  window.addEventListener('resize',upd); upd();
+})();
+</script>
+</body>
+</html>
