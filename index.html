@@ -401,10 +401,10 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
   .shot--group{aspect-ratio:4/3}
   .foot{grid-template-columns:1fr}
   /* меню-троеточие */
-  .hdr__more{display:flex;margin-left:auto;width:46px;height:46px;align-items:center;justify-content:center;gap:5px;
-    background:transparent;border:1px solid var(--hair);color:var(--paper);cursor:pointer;padding:0;transition:border-color .25s}
+  .hdr__more{display:flex;margin-left:auto;width:46px;height:46px;align-items:center;justify-content:flex-end;gap:5px;
+    background:transparent;border:0;color:var(--paper);cursor:pointer;padding:0;transition:color .25s;-webkit-tap-highlight-color:transparent}
   .hdr__more i{width:5px;height:5px;border-radius:50%;background:currentColor}
-  .hdr.is-open .hdr__more{border-color:var(--rose);color:var(--rose-pale)}
+  .hdr.is-open .hdr__more{color:var(--rose)}
   .hdr nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
     background:var(--panel);border-bottom:1px solid var(--hair);padding:4px var(--pad) 12px}
   .hdr.is-open nav{display:flex}
