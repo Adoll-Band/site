@@ -195,12 +195,12 @@ a{color:inherit;text-decoration:none}
 
 /* ---- Шапка ---- */
 .hdr{position:absolute;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:24px;
-  padding:14px var(--pad);
+  padding:8px var(--pad);
   background:var(--panel);border-bottom:1px solid var(--hair)}
 .hdr__mark{display:flex;align-items:center;gap:11px;flex:0 0 auto}
 .hdr__mark .wm{width:104px}
 .logo-round{display:block;border-radius:50%;aspect-ratio:1;box-shadow:0 0 0 1px var(--hair);background:url(img/logo.png) center/cover no-repeat}
-.logo-round--hdr{width:52px}
+.logo-round--hdr{width:40px}
 .hero__logo{width:min(340px,30vw);margin:6px 0 4px}
 .hdr nav{margin-left:auto;display:flex;gap:clamp(14px,2.4vw,30px)}
 .hdr nav a{font-family:var(--head);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
@@ -212,7 +212,7 @@ a{color:inherit;text-decoration:none}
 .hero{position:relative;display:block;max-width:none;width:100%;padding:0}
 .hero__inner{max-width:1320px;margin:0 auto;min-height:calc(100*var(--vh));display:grid;
   grid-template-columns:1fr minmax(0,auto);gap:clamp(24px,5vw,72px);align-items:stretch;
-  padding:clamp(92px,calc(12*var(--vh)),124px) var(--pad) clamp(40px,calc(7*var(--vh)),72px)}
+  padding:clamp(68px,calc(12*var(--vh) - 24px),100px) var(--pad) clamp(40px,calc(7*var(--vh)),72px)}
 .hero__type{align-self:center;display:flex;flex-direction:column;align-items:flex-start;
   gap:clamp(14px,calc(2.2*var(--vh)),24px)}
 .eyebrow{font-family:var(--head);font-size:clamp(10px,1.1vw,12px);letter-spacing:.42em;
@@ -223,7 +223,8 @@ a{color:inherit;text-decoration:none}
 .hero__stage{height:100%;aspect-ratio:.72;border:1px solid var(--hair);position:relative}
 .hero__stage img{position:absolute;inset:0;object-position:50% 30%}
 .hero__stage::after{opacity:.4}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cta{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}
+.cta .btn{justify-content:center}
 
 /* ---- Кнопки ---- */
 .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;
@@ -233,7 +234,6 @@ a{color:inherit;text-decoration:none}
 .btn:hover{border-color:var(--paper)}
 .btn--rose{border-color:var(--rose);color:var(--rose-pale)}
 .btn--rose:hover{background:var(--rose);border-color:var(--rose);color:#100B0D}
-.btn__badge{font-size:9.5px;letter-spacing:.14em;padding:3px 7px;border:1px solid currentColor;opacity:.75}
 .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
 .btn[aria-disabled="true"]:hover{border-color:var(--hair);background:transparent;color:var(--paper)}
 
@@ -396,7 +396,7 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
   .shot--group{aspect-ratio:4/3}
   .foot{grid-template-columns:1fr}
   /* меню-троеточие */
-  .hdr__more{display:flex;margin-left:auto;width:46px;height:46px;align-items:center;justify-content:flex-end;gap:5px;
+  .hdr__more{display:flex;margin:-3px 0 -3px auto;width:46px;height:46px;align-items:center;justify-content:flex-end;gap:5px;
     background:transparent;border:0;color:var(--paper);cursor:pointer;padding:0;transition:color .25s;-webkit-tap-highlight-color:transparent}
   .hdr__more i{width:5px;height:5px;border-radius:50%;background:currentColor}
   .hdr.is-open .hdr__more{color:var(--rose)}
@@ -433,7 +433,7 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
 .hero--a .hero__inner{position:relative;z-index:1;grid-template-columns:1fr;min-height:calc(100*var(--vh));align-items:center}
 .hero--a .hero__logo{width:min(380px,32vw)}
 @media (max-width:900px){
-  .hero--a .hero__bg{width:100%;bottom:auto;top:76px;height:calc(100*var(--vh) - 76px)}
+  .hero--a .hero__bg{width:100%;bottom:auto;top:52px;height:calc(100*var(--vh) - 52px)}
   .hero--a .hero__bg img{object-position:50% 30%}
   .hero--a .hero__bg::before{background:linear-gradient(0deg,var(--black) 14%,rgba(24,20,27,.75) 38%,transparent 62%)}
   .hero--a .hero__inner{min-height:calc(100*var(--vh));padding-bottom:40px}
@@ -469,7 +469,7 @@ footer{border-top:1px solid var(--hair);background:var(--panel);padding:clamp(48
         <p class="eyebrow">рок &middot; поп-рок &middot; Москва</p>
         <span class="logo-round hero__logo" role="img" aria-label="A'Doll"></span>
         <div class="cta">
-          <a class="btn btn--rose" href="#music">Слушать <span class="btn__badge">скоро</span></a>
+          <a class="btn btn--rose" href="#music">Слушать</a>
           <a class="btn" href="https://t.me/aaaadolll" target="_blank" rel="noopener">Telegram</a>
         </div>
       </div>
